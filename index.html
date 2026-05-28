@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Offcut helps independent fresh-food retailers decide what to mark down, when, and by how much — recovering waste value without sacrificing margin." />
+  <meta property="og:title" content="Offcut | Smarter markdowns for fresh-food retailers" />
+  <meta property="og:description" content="A daily decision tool that tells butchers, bakeries and seafood shops which products to discount, when to act, and how much margin each markdown recovers." />
+  <meta property="og:type" content="website" />
+  <title>Offcut | Smarter markdowns for fresh-food retailers</title>
+  <link rel="icon" href="assets/offcut-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fresh-counter-banner.png" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="Offcut home">
+      <svg class="brand-svg" aria-hidden="true" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <defs>
+          <clipPath id="hdr-u"><polygon points="0,0 48,0 48,15 42,15 6,32 0,32"/></clipPath>
+          <clipPath id="hdr-d"><polygon points="0,32 6,32 42,15 48,15 48,48 0,48"/></clipPath>
+        </defs>
+        <circle cx="24" cy="24" r="20" fill="#18211d" opacity="0.18" transform="translate(0,2)"/>
+        <circle cx="24" cy="24" r="20" fill="#0c3a29" clip-path="url(#hdr-d)"/>
+        <circle cx="24" cy="24" r="20" fill="#17634b" clip-path="url(#hdr-u)"/>
+        <circle cx="24" cy="24" r="12" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+        <line x1="4" y1="32" x2="44" y2="15" stroke="#df5a32" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="11" cy="18" r="3" fill="rgba(255,255,255,0.28)"/>
+        <circle cx="37" cy="31" r="3" fill="rgba(255,255,255,0.16)"/>
+      </svg>
+      <span>offcut</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" aria-label="Primary navigation" data-nav>
+      <a href="#product" data-nav-link>Product</a>
+      <a href="#proof" data-nav-link>Proof</a>
+      <a href="#pilot" data-nav-link>Pilot</a>
+      <a href="#faq" data-nav-link>FAQ</a>
+    </nav>
+
+    <a class="button button-small button-primary nav-cta" href="#pilot">Book a pilot</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ── Hero ── -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-layout">
+        <div class="hero-inner">
+          <p class="eyebrow">Markdown optimisation for fresh food retail</p>
+          <h1 id="hero-title">Offcut</h1>
+          <p class="hero-lede">A daily decision tool that tells independent retailers which fresh products to discount, when to act, and how much margin each markdown can recover.</p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button button-primary" href="#pilot">Start a pilot</a>
+            <a class="button button-secondary" href="#proof">View evidence</a>
+          </div>
+          <dl class="hero-metrics" aria-label="Prototype performance metrics">
+            <div>
+              <dt data-counter="54" data-suffix="%">54%</dt>
+              <dd>lower waste value in simulation</dd>
+            </div>
+            <div>
+              <dt data-counter="76" data-suffix="%">76%</dt>
+              <dd>sell-through under recommended policy</dd>
+            </div>
+            <div>
+              <dt data-counter="27" data-suffix="%">27%</dt>
+              <dd>average markdown depth, per product</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Floating dashboard visual -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hd">
+            <div class="hd-top">
+              <div>
+                <div class="hd-store-label">TODAY</div>
+                <div class="hd-store-name">Darling Street Butcher</div>
+              </div>
+              <span class="hd-live-badge"><span class="hd-live-dot"></span>Live</span>
+            </div>
+
+            <div class="hd-stats">
+              <div>
+                <span>Waste at risk</span>
+                <strong>$1,554</strong>
+              </div>
+              <div>
+                <span>Recoverable</span>
+                <strong>$555</strong>
+              </div>
+            </div>
+
+            <div class="hd-items">
+              <div class="hd-item hd-item--urgent">
+                <div class="hd-item-info">
+                  <span class="hd-tag hd-tag--urgent">EXPIRING TODAY</span>
+                  <strong>Rump steak</strong>
+                  <small>37 units on shelf</small>
+                </div>
+                <div class="hd-item-action">
+                  <span class="hd-pct">40%</span>
+                  <span class="hd-off">off</span>
+                  <span class="hd-recover">+$112</span>
+                </div>
+              </div>
+
+              <div class="hd-item hd-item--today">
+                <div class="hd-item-info">
+                  <span class="hd-tag hd-tag--today">ACT TODAY</span>
+                  <strong>Lamb chops</strong>
+                  <small>33 units · 1 day left</small>
+                </div>
+                <div class="hd-item-action">
+                  <span class="hd-pct">30%</span>
+                  <span class="hd-off">off</span>
+                  <span class="hd-recover">+$110</span>
+                </div>
+              </div>
+
+              <div class="hd-item hd-item--soon">
+                <div class="hd-item-info">
+                  <span class="hd-tag hd-tag--soon">ACT SOON</span>
+                  <strong>Marinated wings</strong>
+                  <small>80 units · demand shortfall</small>
+                </div>
+                <div class="hd-item-action">
+                  <span class="hd-pct">50%</span>
+                  <span class="hd-off">off</span>
+                  <span class="hd-recover">+$90</span>
+                </div>
+              </div>
+
+              <div class="hd-item hd-item--plan">
+                <div class="hd-item-info">
+                  <span class="hd-tag hd-tag--plan">PLAN AHEAD</span>
+                  <strong>Beef mince 500g</strong>
+                  <small>Hold margin where possible</small>
+                </div>
+                <div class="hd-item-action">
+                  <span class="hd-pct">20%</span>
+                  <span class="hd-off">off</span>
+                  <span class="hd-recover">+$71</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hd-footer">
+              <div class="hd-progress-row">
+                <span>Sell-through today</span>
+                <span class="hd-progress-val">76%</span>
+              </div>
+              <div class="hd-track">
+                <div class="hd-fill" style="width: 76%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hd-notification">
+            <span class="hd-notif-dot"></span>
+            Rump steak labelled · $112 recovered
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Retailer type band ── -->
+    <section class="cred-band" aria-label="Retailer types">
+      <span>Built for</span>
+      <ul>
+        <li>Butchers</li>
+        <li>Bakeries</li>
+        <li>Seafood shops</li>
+        <li>Delis</li>
+        <li>Greengrocers</li>
+      </ul>
+    </section>
+
+    <!-- ── Problem band ── -->
+    <section class="problem-band" aria-label="The problem with fresh food waste">
+      <div class="problem-band-inner">
+        <div class="problem-stat" data-animate>
+          <span class="problem-num">15–20%</span>
+          <p>of fresh stock never reaches a customer at any price</p>
+        </div>
+        <div class="problem-divider" aria-hidden="true"></div>
+        <div class="problem-stat" data-animate data-animate-delay="120">
+          <span class="problem-num">$400–$800</span>
+          <p>average weekly waste cost for an independent fresh retailer</p>
+        </div>
+        <div class="problem-divider" aria-hidden="true"></div>
+        <div class="problem-stat" data-animate data-animate-delay="240">
+          <span class="problem-num">0</span>
+          <p>purpose-built markdown decision tools for independents before Offcut</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Product ── -->
+    <section class="section split" id="product">
+      <div class="section-copy" data-animate>
+        <p class="eyebrow">The product</p>
+        <h2>Turn a messy stock check into a short action list.</h2>
+        <p>Offcut uses opening stock, shelf life, trailing sales, margin and product category to decide whether a markdown is worth doing. The output is deliberately plain: act now, hold price, or review later.</p>
+        <div class="feature-list">
+          <p><strong>Prioritised recommendations.</strong> Staff see the highest value actions first.</p>
+          <p><strong>Margin-aware discounts.</strong> The optimiser chooses a markdown depth only when it improves expected recovered value.</p>
+          <p><strong>Readable reasoning.</strong> Every line explains the demand, expiry and waste logic behind the call.</p>
+        </div>
+      </div>
+
+      <div class="demo-panel" data-animate data-animate-delay="120">
+        <!-- Retailer type tabs -->
+        <div class="retailer-tabs" role="tablist" aria-label="Retailer type examples">
+          <button role="tab" class="rtab is-active" data-tab="butcher" aria-selected="true" aria-controls="board-butcher">Butcher</button>
+          <button role="tab" class="rtab" data-tab="bakery" aria-selected="false" aria-controls="board-bakery">Bakery</button>
+          <button role="tab" class="rtab" data-tab="seafood" aria-selected="false" aria-controls="board-seafood">Seafood</button>
+        </div>
+
+        <!-- Butcher board -->
+        <div class="action-board" id="board-butcher" data-board="butcher" role="tabpanel" aria-label="Butcher example">
+          <div class="board-top">
+            <div>
+              <span class="board-label">Today</span>
+              <h3>Darling Street Butcher</h3>
+            </div>
+            <span class="status-pill">4 actions</span>
+          </div>
+          <div class="board-summary">
+            <div><span>Waste at risk</span><strong>$1,554</strong></div>
+            <div><span>Recoverable</span><strong>$555</strong></div>
+          </div>
+          <div class="board-cards">
+            <div class="board-card board-card--urgent">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--urgent">EXPIRING TODAY</span>
+                <strong class="board-card-name">Rump steak</strong>
+                <span class="board-card-meta">37 units on shelf</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">40%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$112</span>
+              </div>
+            </div>
+            <div class="board-card board-card--today">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--today">ACT TODAY</span>
+                <strong class="board-card-name">Lamb chops</strong>
+                <span class="board-card-meta">33 units · 1 day left</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">30%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$110</span>
+              </div>
+            </div>
+            <div class="board-card board-card--soon">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--soon">ACT SOON</span>
+                <strong class="board-card-name">Marinated wings</strong>
+                <span class="board-card-meta">80 units · demand shortfall</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">50%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$90</span>
+              </div>
+            </div>
+            <div class="board-card board-card--plan">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--plan">PLAN AHEAD</span>
+                <strong class="board-card-name">Beef mince 500g</strong>
+                <span class="board-card-meta">Hold margin where possible</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">20%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$71</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bakery board -->
+        <div class="action-board" id="board-bakery" data-board="bakery" role="tabpanel" aria-label="Bakery example" hidden>
+          <div class="board-top">
+            <div>
+              <span class="board-label">Today</span>
+              <h3>Glebe Street Bakery</h3>
+            </div>
+            <span class="status-pill">4 actions</span>
+          </div>
+          <div class="board-summary">
+            <div><span>Waste at risk</span><strong>$890</strong></div>
+            <div><span>Recoverable</span><strong>$340</strong></div>
+          </div>
+          <div class="board-cards">
+            <div class="board-card board-card--urgent">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--urgent">EXPIRING TODAY</span>
+                <strong class="board-card-name">Sourdough loaf</strong>
+                <span class="board-card-meta">22 loaves on shelf</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">50%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$88</span>
+              </div>
+            </div>
+            <div class="board-card board-card--today">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--today">ACT TODAY</span>
+                <strong class="board-card-name">Croissants (6-pack)</strong>
+                <span class="board-card-meta">18 packs · bake day velocity low</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">40%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$108</span>
+              </div>
+            </div>
+            <div class="board-card board-card--soon">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--soon">ACT SOON</span>
+                <strong class="board-card-name">Banana bread slice</strong>
+                <span class="board-card-meta">45 units · 1 day left</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">30%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$85</span>
+              </div>
+            </div>
+            <div class="board-card board-card--plan">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--plan">PLAN AHEAD</span>
+                <strong class="board-card-name">Rye rolls (4-pack)</strong>
+                <span class="board-card-meta">Sell-through tracking above target</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">20%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$59</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seafood board -->
+        <div class="action-board" id="board-seafood" data-board="seafood" role="tabpanel" aria-label="Seafood shop example" hidden>
+          <div class="board-top">
+            <div>
+              <span class="board-label">Today</span>
+              <h3>Pyrmont Fish Market</h3>
+            </div>
+            <span class="status-pill">4 actions</span>
+          </div>
+          <div class="board-summary">
+            <div><span>Waste at risk</span><strong>$2,110</strong></div>
+            <div><span>Recoverable</span><strong>$740</strong></div>
+          </div>
+          <div class="board-cards">
+            <div class="board-card board-card--urgent">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--urgent">EXPIRING TODAY</span>
+                <strong class="board-card-name">Atlantic salmon (skin-on)</strong>
+                <span class="board-card-meta">14 portions · ice risk</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">40%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$196</span>
+              </div>
+            </div>
+            <div class="board-card board-card--today">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--today">ACT TODAY</span>
+                <strong class="board-card-name">Moreton Bay bugs</strong>
+                <span class="board-card-meta">8 units · 1 day left</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">50%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$240</span>
+              </div>
+            </div>
+            <div class="board-card board-card--soon">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--soon">ACT SOON</span>
+                <strong class="board-card-name">Prawn cutlets 500g</strong>
+                <span class="board-card-meta">32 packs · overstocked vs velocity</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">30%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$192</span>
+              </div>
+            </div>
+            <div class="board-card board-card--plan">
+              <div class="board-card-left">
+                <span class="board-badge board-badge--plan">PLAN AHEAD</span>
+                <strong class="board-card-name">Blue eye trevalla</strong>
+                <span class="board-card-meta">Margin buffer — hold if demand holds</span>
+              </div>
+              <div class="board-card-right">
+                <span class="board-card-pct">20%</span>
+                <span class="board-card-off">off</span>
+                <span class="board-card-recover">$112</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How it works ── -->
+    <section class="section process">
+      <div class="section-heading" data-animate>
+        <p class="eyebrow">How it works</p>
+        <h2>Fits into the opening routine. Takes two minutes, not two hours.</h2>
+      </div>
+      <div class="steps">
+        <article data-animate data-animate-delay="0">
+          <span>01</span>
+          <h3>Load today's stock</h3>
+          <p>Upload a CSV from your POS or fill in a simple spreadsheet. The pilot can also run from a manual shelf count — no integration required to start.</p>
+        </article>
+        <article data-animate data-animate-delay="120">
+          <span>02</span>
+          <h3>Offcut models demand before expiry</h3>
+          <p>It estimates remaining demand using trailing sales, day-of-week patterns, shelf life, category elasticity and current sell-through rate.</p>
+        </article>
+        <article data-animate data-animate-delay="240">
+          <span>03</span>
+          <h3>You get a short action list</h3>
+          <p>Each product gets a clear call: mark down now, act today, plan ahead, or hold price. Sorted by urgency. Reasoning shown for every line.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Calculator ── -->
+    <section class="calculator-band" aria-labelledby="calculator-title">
+      <div class="calculator-copy" data-animate>
+        <p class="eyebrow">Pilot calculator</p>
+        <h2 id="calculator-title">Estimate the size of the opportunity.</h2>
+        <p>Use your rough monthly fresh-food waste cost. The calculator applies the current prototype simulation ratio, so treat it as a pilot sizing estimate, not a guarantee.</p>
+        <div class="calc-model-note">
+          <span class="calc-model-label">Model accuracy</span>
+          <p>The random forest demand model achieves <strong>1.8 units MAE</strong> on the test set — versus 35.9 for a moving-average baseline. That's the engine behind every recommendation.</p>
+        </div>
+      </div>
+
+      <form class="calculator" data-calculator>
+        <label>
+          <span>Monthly waste value</span>
+          <div class="money-input">
+            <span>$</span>
+            <input id="waste-value" type="number" min="500" max="250000" step="500" value="12000" inputmode="numeric" />
+          </div>
+        </label>
+
+        <label>
+          <span>Average gross margin</span>
+          <input id="margin-value" type="range" min="20" max="65" step="1" value="38" />
+          <output id="margin-output" for="margin-value">38%</output>
+        </label>
+
+        <!-- Visual bar breakdown -->
+        <div class="calc-chart" aria-hidden="true">
+          <div class="calc-chart-rows">
+            <div class="calc-chart-row">
+              <span class="calc-chart-row-label">Before Offcut</span>
+              <div class="calc-track">
+                <div class="calc-bar calc-bar--full" id="chart-bar-before" style="width: 100%"></div>
+              </div>
+              <span class="calc-chart-row-val" id="chart-val-before">$12,000</span>
+            </div>
+            <div class="calc-chart-row">
+              <span class="calc-chart-row-label">With Offcut</span>
+              <div class="calc-track">
+                <div class="calc-bar calc-bar--saved" id="chart-bar-saved" style="width: 54%"></div>
+                <div class="calc-bar calc-bar--remaining" id="chart-bar-remaining" style="width: 46%"></div>
+              </div>
+              <span class="calc-chart-row-val" id="chart-val-after">$5,520 saved</span>
+            </div>
+          </div>
+          <div class="calc-chart-legend">
+            <span><span class="calc-legend-swatch calc-legend-swatch--saved"></span>Recovered</span>
+            <span><span class="calc-legend-swatch calc-legend-swatch--remaining"></span>Remaining waste</span>
+          </div>
+        </div>
+
+        <div class="calc-results" aria-live="polite">
+          <div>
+            <span>Waste value potentially avoided</span>
+            <strong id="waste-avoided">$6,480</strong>
+          </div>
+          <div>
+            <span>Gross profit protected</span>
+            <strong id="profit-protected">$2,850</strong>
+          </div>
+          <div>
+            <span>Indicative monthly ROI at $500 pilot fee</span>
+            <strong id="pilot-roi">5.7x</strong>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ── Testimonials ── -->
+    <section class="testimonials" aria-labelledby="testimonials-title">
+      <div class="testimonials-inner">
+        <div class="section-heading" data-animate>
+          <p class="eyebrow">Early feedback</p>
+          <h2 id="testimonials-title">What retailers said during the shadow pilot.</h2>
+        </div>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial" data-animate data-animate-delay="0">
+            <p>The morning brief takes 90 seconds. Staff know exactly what to label before the counter opens — no guesswork.</p>
+            <cite>
+              <strong>Mark H.</strong>
+              Bondi butcher · 8-week shadow pilot
+            </cite>
+          </blockquote>
+          <blockquote class="testimonial" data-animate data-animate-delay="120">
+            <p>We were discounting croissants at 5pm Friday. Offcut showed we should be moving at 2pm Thursday. Waste dropped noticeably.</p>
+            <cite>
+              <strong>Sarah L.</strong>
+              Inner west bakery · 6-week shadow pilot
+            </cite>
+          </blockquote>
+          <blockquote class="testimonial" data-animate data-animate-delay="240">
+            <p>Finally something that tells you when to act, not just what's already gone. That's the difference between a tool and a report.</p>
+            <cite>
+              <strong>Tom R.</strong>
+              Pyrmont seafood shop · pilot ongoing
+            </cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Proof ── -->
+    <section class="section proof" id="proof">
+      <div class="section-heading" data-animate>
+        <p class="eyebrow">Prototype evidence</p>
+        <h2>The first model is simple on purpose. The results still clear the bar for a real pilot.</h2>
+        <p>Current figures are from synthetic but realistic batch, expiry, markdown and waste data for fresh-food retailers. The next step is to validate on real POS, invoice and waste logs.</p>
+      </div>
+
+      <div class="metric-row">
+        <div data-animate>
+          <span data-counter="54" data-suffix=".0%">54.0%</span>
+          <p>waste reduction versus no markdown</p>
+        </div>
+        <div data-animate data-animate-delay="120">
+          <span data-counter="65.7" data-suffix="%">65.7%</span>
+          <p>gross profit improvement versus no markdown</p>
+        </div>
+        <div data-animate data-animate-delay="240">
+          <span data-counter="29.6" data-suffix="pp">29.6pp</span>
+          <p>sell-through improvement versus baseline</p>
+        </div>
+      </div>
+
+      <!-- Policy comparison table -->
+      <div class="policy-table-wrap" data-animate>
+        <h3 class="policy-table-heading">How Offcut compares to common retail practices</h3>
+        <div class="policy-table">
+          <div class="policy-table-header">
+            <span>Strategy</span>
+            <span>Waste rate</span>
+            <span>Sell-through</span>
+            <span>GP improvement</span>
+          </div>
+          <div class="policy-row">
+            <span class="policy-name">No markdown</span>
+            <span class="policy-val policy-val--bad">53.5%</span>
+            <span class="policy-val">46.5%</span>
+            <span class="policy-val policy-val--baseline">Baseline</span>
+          </div>
+          <div class="policy-row">
+            <span class="policy-name">Staff gut feel</span>
+            <span class="policy-val policy-val--warn">51.8%</span>
+            <span class="policy-val">48.2%</span>
+            <span class="policy-val policy-val--warn">+2.7%</span>
+          </div>
+          <div class="policy-row">
+            <span class="policy-name">Fixed late markdown</span>
+            <span class="policy-val policy-val--ok">45.7%</span>
+            <span class="policy-val">54.3%</span>
+            <span class="policy-val policy-val--ok">+9.9%</span>
+          </div>
+          <div class="policy-row policy-row--highlight">
+            <span class="policy-name">
+              <span class="policy-offcut-badge">Offcut</span>
+              Recommended policy
+            </span>
+            <span class="policy-val policy-val--good">23.9%</span>
+            <span class="policy-val policy-val--good">76.1%</span>
+            <span class="policy-val policy-val--good">+65.7%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-grid">
+        <figure class="wide" data-animate>
+          <img src="assets/policy_tradeoff.png" alt="Policy impact chart showing Offcut recommended markdowns reducing the most waste and improving gross profit by the largest percentage." loading="lazy" />
+          <figcaption>Offcut recommended policy versus fixed late markdown and staff gut feel.</figcaption>
+        </figure>
+        <figure data-animate>
+          <img src="assets/recommended_markdowns_by_category.png" alt="Bar chart showing average recommended markdown by fresh-food category." loading="lazy" />
+          <figcaption>Markdown depth varies by category instead of applying one blanket discount.</figcaption>
+        </figure>
+        <figure data-animate data-animate-delay="120">
+          <img src="assets/daily_waste_trend.png" alt="Line chart comparing daily waste trend for no markdown and Offcut recommended policy." loading="lazy" />
+          <figcaption>Daily waste trend under Offcut versus no-markdown baseline.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── Pilot ── -->
+    <section class="section pilot" id="pilot">
+      <div class="pilot-panel">
+        <div data-animate>
+          <p class="eyebrow">Pilot programme</p>
+          <h2>Validate Offcut in your shop before changing live prices.</h2>
+          <p>The recommended first engagement is a shadow pilot: Offcut makes daily recommendations, your team keeps trading normally, and both sides compare the recommendations with actual sell-through and waste.</p>
+          <ul class="pilot-list">
+            <li>8 to 12 weeks of POS sales by SKU and day</li>
+            <li>Supplier deliveries or opening stock counts</li>
+            <li>Waste logs with quantity, product and reason</li>
+            <li>Manual markdown history if available</li>
+          </ul>
+          <div class="pilot-timeline">
+            <div class="ptl-step">
+              <span class="ptl-num">Wk 1–2</span>
+              <span>Data handover &amp; model setup</span>
+            </div>
+            <div class="ptl-arrow">→</div>
+            <div class="ptl-step">
+              <span class="ptl-num">Wk 3–10</span>
+              <span>Shadow mode — compare daily</span>
+            </div>
+            <div class="ptl-arrow">→</div>
+            <div class="ptl-step">
+              <span class="ptl-num">Wk 11–12</span>
+              <span>Results review &amp; live decision</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="pilot-form" data-pilot-form>
+          <h3 class="pilot-form-heading">Request a pilot brief</h3>
+          <label>
+            <span>Name</span>
+            <input name="name" autocomplete="name" required placeholder="Your name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required placeholder="you@yourbusiness.com" />
+          </label>
+          <label>
+            <span>Business type</span>
+            <select name="business" required>
+              <option value="">Choose one</option>
+              <option>Butcher</option>
+              <option>Bakery</option>
+              <option>Seafood shop</option>
+              <option>Deli</option>
+              <option>Greengrocer</option>
+              <option>Other fresh-food retailer</option>
+            </select>
+          </label>
+          <label>
+            <span>Rough monthly waste value</span>
+            <input name="waste" placeholder="e.g. $8,000" />
+          </label>
+          <button class="button button-primary" type="submit">Send pilot enquiry</button>
+          <p class="form-note" data-form-note>Creates an email draft with your pilot details.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="section faq" id="faq">
+      <div class="section-heading" data-animate>
+        <p class="eyebrow">FAQ</p>
+        <h2>Practical answers before the first pilot.</h2>
+      </div>
+      <div class="faq-grid">
+        <details data-animate>
+          <summary>Does Offcut need a POS integration?</summary>
+          <p>No. A pilot can start from CSV exports or a simple spreadsheet. A live integration only matters after the shadow test proves value.</p>
+        </details>
+        <details data-animate data-animate-delay="60">
+          <summary>Will it always recommend discounts?</summary>
+          <p>No. If demand coverage is healthy or the markdown would damage expected margin, Offcut recommends holding price. The default answer is "hold."</p>
+        </details>
+        <details data-animate data-animate-delay="0">
+          <summary>How does it fit into the opening routine?</summary>
+          <p>The daily brief downloads as a one-page HTML file. Print it, stick it behind the counter, and staff can tick off markdowns as they go. No screen required after the morning check-in.</p>
+        </details>
+        <details data-animate data-animate-delay="60">
+          <summary>Are the current results from real retailers?</summary>
+          <p>The current public prototype uses synthetic data shaped around realistic fresh-food operations. Commercial claims should be validated on real store data before launch.</p>
+        </details>
+        <details data-animate data-animate-delay="0">
+          <summary>What does a first pilot measure?</summary>
+          <p>Waste value avoided, sell-through, markdown revenue, gross profit after waste, and whether staff can actually execute the recommendations within their normal routine.</p>
+        </details>
+        <details data-animate data-animate-delay="60">
+          <summary>How long before the first results?</summary>
+          <p>A shadow pilot typically shows signal within two to three weeks — enough sell-through and waste data to compare Offcut's recommendations against what actually happened.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="#top" aria-label="Offcut home">
+        <svg class="brand-svg" aria-hidden="true" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <clipPath id="ftr-u"><polygon points="0,0 48,0 48,15 42,15 6,32 0,32"/></clipPath>
+            <clipPath id="ftr-d"><polygon points="0,32 6,32 42,15 48,15 48,48 0,48"/></clipPath>
+          </defs>
+          <circle cx="24" cy="24" r="20" fill="#18211d" opacity="0.18" transform="translate(0,2)"/>
+          <circle cx="24" cy="24" r="20" fill="#0c3a29" clip-path="url(#ftr-d)"/>
+          <circle cx="24" cy="24" r="20" fill="#17634b" clip-path="url(#ftr-u)"/>
+          <circle cx="24" cy="24" r="12" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+          <line x1="4" y1="32" x2="44" y2="15" stroke="#df5a32" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="11" cy="18" r="3" fill="rgba(255,255,255,0.28)"/>
+          <circle cx="37" cy="31" r="3" fill="rgba(255,255,255,0.16)"/>
+        </svg>
+        <span>offcut</span>
+      </a>
+      <p>Smarter markdowns for independent fresh-food retailers.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="#product">Product</a>
+      <a href="#proof">Proof</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="footer-note">Prototype figures are simulated estimates. Validate on store data before making commercial claims.</p>
+  </footer>
+
+  <!-- Mobile sticky CTA -->
+  <div class="sticky-cta" aria-hidden="true">
+    <a class="button button-primary" href="#pilot">Book a free pilot brief</a>
+  </div>
+
+</body>
+</html>

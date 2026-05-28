@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none" role="img" aria-label="Offcut">
+  <defs>
+    <clipPath id="logo-upper">
+      <polygon points="0,0 48,0 48,15 42,15 6,32 0,32"/>
+    </clipPath>
+    <clipPath id="logo-lower">
+      <polygon points="0,32 6,32 42,15 48,15 48,48 0,48"/>
+    </clipPath>
+  </defs>
+
+  <!-- Mark -->
+  <circle cx="24" cy="24" r="20" fill="#18211d" opacity="0.18" transform="translate(0,2)"/>
+  <circle cx="24" cy="24" r="20" fill="#0c3a29" clip-path="url(#logo-lower)"/>
+  <circle cx="24" cy="24" r="20" fill="#17634b" clip-path="url(#logo-upper)"/>
+  <circle cx="24" cy="24" r="12" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+  <line x1="4" y1="32" x2="44" y2="15" stroke="#df5a32" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="11" cy="18" r="3" fill="rgba(255,255,255,0.28)"/>
+  <circle cx="37" cy="31" r="3" fill="rgba(255,255,255,0.16)"/>
+
+  <!-- Wordmark — "offcut" in a bold geometric style -->
+  <!-- o -->
+  <text x="58" y="33"
+    font-family="Inter, 'ui-sans-serif', system-ui, sans-serif"
+    font-weight="900"
+    font-size="24"
+    fill="#18211d"
+    letter-spacing="-0.5">offcut</text>
+</svg>
